@@ -2,6 +2,7 @@
 
 Player::Player(float x, float scl, float spd) {
 	TextureP = LoadTexture("Assets/Player.png");
+	JumpS = LoadSound("Assets/Jump.wav");
 
 	Pos = { x,(float)GetScreenHeight() - 100- (float)TextureP.height * scl };
 	InitPos = Pos;
@@ -41,6 +42,7 @@ void Player::inputs() {
 	if (IsKeyPressed(KEY_SPACE) && InFloor == true) {
 		Jumping = true;
 		Vel.y += JumpSpeed;
+		PlaySound(JumpS);
 	}
 	if (IsKeyDown(KEY_R)) {
 		Pos = InitPos;
@@ -90,13 +92,13 @@ void Player::draw() {
 	DrawTextureEx(TextureP, Pos, Rotation, Scale, WHITE);
 	//comentar o eliminar estos para la entrega estos para la entrega
 	//hitbox
-	DrawRectangleLines(Pos.x, Pos.y, HitBox.x, HitBox.y, RED);
+	//DrawRectangleLines(Pos.x, Pos.y, HitBox.x, HitBox.y, RED);
 	//piso
-	DrawLine(20, Piso, BordeD, Piso, RED);
+	//DrawLine(20, Piso, BordeD, Piso, RED);
     //texto
-	if (Jumping) {
-		DrawText("Jump: TRUE", 20, 20, 10, WHITE);
-	}
+	//if (Jumping) {
+	//	DrawText("Jump: TRUE", 20, 20, 10, WHITE);
+	//}
 }
 void Player::Update() {
 	inputs();

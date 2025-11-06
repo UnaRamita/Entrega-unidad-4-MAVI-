@@ -11,12 +11,14 @@ int main(void)
 
     //creacion de ventana
     InitWindow(screenWidth, screenHeight, " ");
+    //iniciamos el sonido
+    InitAudioDevice();
     //clases
     Window window;
     Player player(100,0.5,300);
    
     SetTargetFPS(60);
-
+   
     // Bucle principal del juego (se repite hasta que se cierre la ventana)
     while (!WindowShouldClose())
     {
@@ -29,6 +31,8 @@ int main(void)
         // Finalizamos el dibujo
         EndDrawing();
     }
+    //Finalizamos el audio 
+    CloseAudioDevice();
 
     CloseWindow();
 

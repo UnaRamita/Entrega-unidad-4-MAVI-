@@ -11,7 +11,7 @@ void Hud::Inputs() {
 void Hud::Draw(Vector2 pos) {
 	if (Act == false) {
 		//Texto de sistema X
-		DrawText("Tocar M para mostrar más.", 10, 10, 20, WHITE);
+		DrawText("Tocar M para mostrar mas.", 10, 10, 20, WHITE);
 	}
 	
 	if (Act == true) {

@@ -7,6 +7,8 @@ class Player {
 private:
 	Texture2D TextureP;
 
+	Sound JumpS;
+
 	Vector2 Pos;
 	Vector2 InitPos;
 	Vector2 Vel;
