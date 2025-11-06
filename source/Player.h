@@ -1,4 +1,5 @@
 #include <iostream>
+#include "Hud.h"
 #include "raylib.h"
 
 using namespace std;
@@ -7,6 +8,7 @@ private:
 	Texture2D TextureP;
 
 	Vector2 Pos;
+	Vector2 InitPos;
 	Vector2 Vel;
 	Vector2 HitBox;
 
@@ -23,12 +25,13 @@ private:
 	float Piso;
 	float BordeD;
 
+	Hud hud;
 
 	void inputs();
 	void move();
 	void draw();
 public:
-	Player(float x, float y, float scl, float spd);
+	Player(float x, float scl, float spd);
 
 	Vector2 getpos()const { return Pos; } //esto para poner la posicion en pantalla
 

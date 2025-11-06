@@ -13,7 +13,7 @@ int main(void)
     InitWindow(screenWidth, screenHeight, " ");
     //clases
     Window window;
-    Player player(500,250,0.5,100);
+    Player player(100,0.5,300);
    
     SetTargetFPS(60);
 
@@ -23,7 +23,7 @@ int main(void)
         // Iniciamos la etapa de dibujo
         BeginDrawing();
 
-        window.Load();
+        window.Update();
         player.Update();
 
         // Finalizamos el dibujo
